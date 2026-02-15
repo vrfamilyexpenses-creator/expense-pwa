@@ -4,3 +4,9 @@ const SUMMARY_URL = "https://docs.google.com/spreadsheets/d/18A1KrDM3_cGiFKSjrWq
 
 document.getElementById("addExpenseBtn").href = FORM_URL;
 document.getElementById("viewSummaryBtn").href = SUMMARY_URL;
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js")
+    .then(() => console.log("Service Worker registered"))
+    .catch(err => console.error("SW registration failed", err));
+}
